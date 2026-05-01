@@ -1,7 +1,7 @@
 import '@/lib/errorReporter';
 import { enableMapSet } from "immer";
 enableMapSet();
-import { StrictMode } from 'react'
+import React, { StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   createBrowserRouter,
@@ -16,6 +16,10 @@ import { HomePage } from '@/pages/HomePage';
 import { PublicLayout } from '@/components/layout/PublicLayout';
 import { AdminLayout } from '@/pages/admin/AdminLayout';
 import { DashboardPage } from '@/pages/admin/DashboardPage';
+// Lazy loading admin pages
+const MembersPage = React.lazy(() => import('@/pages/admin/MembersPage'));
+const EventsPage = React.lazy(() => import('@/pages/admin/EventsPage'));
+const PrayersPage = React.lazy(() => import('@/pages/admin/PrayersPage'));
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -35,13 +39,13 @@ const router = createBrowserRouter([
   },
   {
     path: "/admin",
-    element: <AdminLayout><Outlet /></AdminLayout>,
+    element: <AdminLayout><Suspense fallback={<div className="p-8">Carregando...</div>}><Outlet /></Suspense></AdminLayout>,
     errorElement: <RouteErrorBoundary />,
     children: [
       { index: true, element: <DashboardPage /> },
-      { path: "membros", element: <div className="p-8">Membros em breve</div> },
-      { path: "agenda", element: <div className="p-8">Agenda em breve</div> },
-      { path: "oracao", element: <div className="p-8">Pedidos de Oração em breve</div> }
+      { path: "membros", element: <MembersPage /> },
+      { path: "agenda", element: <EventsPage /> },
+      { path: "oracao", element: <PrayersPage /> }
     ]
   }
 ]);
