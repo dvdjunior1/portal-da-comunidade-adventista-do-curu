@@ -1,40 +1,25 @@
-import React, { useEffect } from "react";
-import {
-  SidebarProvider,
-  SidebarInset,
-  SidebarTrigger,
-  Sidebar,
-  SidebarContent,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuItem,
+import React from "react";
+import { 
+  SidebarProvider, 
+  SidebarInset, 
+  SidebarTrigger, 
+  Sidebar, 
+  SidebarContent, 
+  SidebarHeader, 
+  SidebarMenu, 
+  SidebarMenuItem, 
   SidebarMenuButton,
   SidebarGroup,
-  SidebarGroupLabel,
-  SidebarFooter
+  SidebarGroupLabel
 } from "@/components/ui/sidebar";
-import { LayoutDashboard, Users, Calendar, Heart, Settings, LogOut, Home, ShieldCheck, Landmark } from "lucide-react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { LayoutDashboard, Users, Calendar, Heart, Settings, LogOut, Home } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { Button } from "@/components/ui/button";
 export function AdminLayout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
-  const navigate = useNavigate();
-  useEffect(() => {
-    const isAuthenticated = localStorage.getItem('curuca_admin_token');
-    if (!isAuthenticated) {
-      navigate('/admin/login');
-    }
-  }, [navigate]);
-  const handleLogout = () => {
-    localStorage.removeItem('curuca_admin_token');
-    navigate('/');
-  };
   const menuItems = [
     { icon: LayoutDashboard, label: "Dashboard", path: "/admin" },
     { icon: Users, label: "Membros", path: "/admin/membros" },
-    { icon: ShieldCheck, label: "Ministérios", path: "/admin/ministerios" },
-    { icon: Landmark, label: "Financeiro", path: "/admin/financas" },
     { icon: Calendar, label: "Agenda", path: "/admin/agenda" },
     { icon: Heart, label: "Oração", path: "/admin/oracao" },
   ];
@@ -74,12 +59,6 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
             </SidebarMenu>
           </SidebarGroup>
         </SidebarContent>
-        <SidebarFooter className="p-4">
-          <Button variant="ghost" className="w-full justify-start gap-2 text-destructive hover:text-destructive hover:bg-destructive/10" onClick={handleLogout}>
-            <LogOut className="w-4 h-4" />
-            <span>Sair</span>
-          </Button>
-        </SidebarFooter>
       </Sidebar>
       <SidebarInset>
         <header className="h-16 border-b flex items-center justify-between px-6 bg-white dark:bg-black sticky top-0 z-10">

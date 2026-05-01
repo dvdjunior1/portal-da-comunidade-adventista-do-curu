@@ -3,22 +3,40 @@ export interface ApiResponse<T = unknown> {
   data?: T;
   error?: string;
 }
-
-// Minimal real-world chat example types (shared by frontend and worker)
-export interface User {
+export interface Member {
   id: string;
   name: string;
+  birthDate: string; // ISO string
+  allowPublicBirthday: boolean;
+  baptized: boolean;
+  phone?: string;
+  email?: string;
 }
-
-export interface Chat {
+export interface Ministry {
+  id: string;
+  name: string;
+  leaderId: string;
+  description: string;
+  icon?: string;
+}
+export interface ChurchEvent {
   id: string;
   title: string;
+  description: string;
+  date: string; // ISO string
+  location: string;
+  isPublic: boolean;
+  type: 'culto' | 'social' | 'reuniao' | 'outro';
 }
-
-export interface ChatMessage {
+export interface PrayerRequest {
   id: string;
-  chatId: string;
-  userId: string;
-  text: string;
-  ts: number; // epoch millis
+  requesterName: string;
+  request: string;
+  createdAt: number;
+  isPrayedFor: boolean;
+}
+export interface DashboardStats {
+  totalMembers: number;
+  pendingPrayers: number;
+  upcomingEvents: number;
 }
