@@ -1,6 +1,6 @@
 # Cloudflare Workers Chat Demo
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/dvdjunior1/portal-da-comunidade-adventista-do-curu)
 
 A full-stack real-time chat application built with Cloudflare Workers, Durable Objects, and React. Demonstrates scalable user management, chat boards, and message persistence using a single Durable Object namespace for multiple entity types.
 
@@ -97,7 +97,7 @@ bun run deploy
 
 Or use the [Cloudflare Dashboard](https://dash.cloudflare.com/?workers).
 
-[cloudflarebutton]
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/dvdjunior1/portal-da-comunidade-adventista-do-curu)
 
 **Custom Domain**: Update `wrangler.jsonc` and run `wrangler deploy`.
 
