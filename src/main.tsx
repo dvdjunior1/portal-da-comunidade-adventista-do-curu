@@ -16,10 +16,13 @@ import { HomePage } from '@/pages/HomePage';
 import { PublicLayout } from '@/components/layout/PublicLayout';
 import { AdminLayout } from '@/pages/admin/AdminLayout';
 import { DashboardPage } from '@/pages/admin/DashboardPage';
+import LoginPage from '@/pages/admin/LoginPage';
 // Lazy loading admin pages
 const MembersPage = React.lazy(() => import('@/pages/admin/MembersPage'));
 const EventsPage = React.lazy(() => import('@/pages/admin/EventsPage'));
 const PrayersPage = React.lazy(() => import('@/pages/admin/PrayersPage'));
+const MinistriesPage = React.lazy(() => import('@/pages/admin/MinistriesPage'));
+const FinancePage = React.lazy(() => import('@/pages/admin/FinancePage'));
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -38,6 +41,11 @@ const router = createBrowserRouter([
     ]
   },
   {
+    path: "/admin/login",
+    element: <LoginPage />,
+    errorElement: <RouteErrorBoundary />
+  },
+  {
     path: "/admin",
     element: <AdminLayout><Suspense fallback={<div className="p-8">Carregando...</div>}><Outlet /></Suspense></AdminLayout>,
     errorElement: <RouteErrorBoundary />,
@@ -45,7 +53,9 @@ const router = createBrowserRouter([
       { index: true, element: <DashboardPage /> },
       { path: "membros", element: <MembersPage /> },
       { path: "agenda", element: <EventsPage /> },
-      { path: "oracao", element: <PrayersPage /> }
+      { path: "oracao", element: <PrayersPage /> },
+      { path: "ministerios", element: <MinistriesPage /> },
+      { path: "financas", element: <FinancePage /> }
     ]
   }
 ]);

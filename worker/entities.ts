@@ -1,5 +1,5 @@
 import { IndexedEntity } from "./core-utils";
-import type { Member, Ministry, ChurchEvent, PrayerRequest } from "@shared/types";
+import type { Member, Ministry, ChurchEvent, PrayerRequest, FinancialTransaction } from "@shared/types";
 export class MemberEntity extends IndexedEntity<Member> {
   static readonly entityName = "member";
   static readonly indexName = "members";
@@ -36,5 +36,12 @@ export class PrayerRequestEntity extends IndexedEntity<PrayerRequest> {
   static readonly indexName = "prayers";
   static readonly initialState: PrayerRequest = {
     id: "", requesterName: "", request: "", createdAt: 0, isPrayedFor: false
+  };
+}
+export class FinancialTransactionEntity extends IndexedEntity<FinancialTransaction> {
+  static readonly entityName = "finance";
+  static readonly indexName = "finances";
+  static readonly initialState: FinancialTransaction = {
+    id: "", description: "", amount: 0, type: "income", date: "", category: ""
   };
 }

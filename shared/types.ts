@@ -35,8 +35,17 @@ export interface PrayerRequest {
   createdAt: number;
   isPrayedFor: boolean;
 }
+export interface FinancialTransaction {
+  id: string;
+  description: string;
+  amount: number;
+  type: 'income' | 'expense';
+  date: string; // ISO string
+  category: string;
+}
 export interface DashboardStats {
   totalMembers: number;
   pendingPrayers: number;
   upcomingEvents: number;
+  monthlyBalance: number;
 }
